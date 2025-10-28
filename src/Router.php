@@ -10,7 +10,7 @@ class Router {
         $method = $_SERVER['REQUEST_METHOD'];
         $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-        // Hapus prefix folder proyek secara otomatis
+        // Hilangkan prefix folder (agar otomatis, cocok untuk Laragon)
         $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME']));
         $uri = str_replace($scriptDir, '', $uri);
 
